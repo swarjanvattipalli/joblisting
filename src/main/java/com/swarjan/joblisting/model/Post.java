@@ -1,8 +1,15 @@
 package com.swarjan.joblisting.model;
 
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
 import java.util.Arrays;
 
+@Document(collection = "Post")
 public class Post {
+    @Id
+    private String id;
+
     private String profile;
     private String desc;
     private int exp;
@@ -41,7 +48,20 @@ public class Post {
         this.techs = techs;
     }
 
-    public Post(String profile, String desc, int exp, String[] techs) {
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public Post(){
+
+    }
+
+    public Post(String id, String profile, String desc, int exp, String[] techs) {
+        this.id = id;
         this.profile = profile;
         this.desc = desc;
         this.exp = exp;
@@ -51,10 +71,12 @@ public class Post {
     @Override
     public String toString() {
         return "Post{" +
-                "profile='" + profile + '\'' +
+                "id='" + id + '\'' +
+                ", profile='" + profile + '\'' +
                 ", desc='" + desc + '\'' +
                 ", exp=" + exp +
                 ", techs=" + Arrays.toString(techs) +
                 '}';
     }
+
 }
