@@ -2,6 +2,7 @@ package com.swarjan.joblisting.controller;
 
 import com.swarjan.joblisting.model.Post;
 import com.swarjan.joblisting.repo.PostRepository;
+import com.swarjan.joblisting.repo.SearchRepository;
 import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;
@@ -21,7 +22,10 @@ import java.util.List;
 public class TestingController {
 
     @Autowired
-    PostRepository repo;
+    private SearchRepository searchRepo;
+
+    @Autowired
+    private PostRepository repo;
 
     @Hidden
     @RequestMapping("/")
@@ -39,4 +43,8 @@ public class TestingController {
         return repo.save(post);
     }
 
+    @GetMapping("/posts/{text}")
+    public List<Post> getByText(@PathVariable String text){
+        return searchRepo.searchByText(text);
+    }
 }
